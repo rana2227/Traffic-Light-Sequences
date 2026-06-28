@@ -1,0 +1,76 @@
+const config1 = {
+  fault: false,
+  phases: [
+    { color: "green", duration: 5 },
+    { color: "yellow", duration: 2 },
+    { color: "red", duration: 4 }
+  ]
+};
+
+const config2 = {
+  fault: false,
+  phases: [
+    { color: "red", duration: 3 },
+    { color: "yellow", duration: -2 },
+    { color: "green", duration: 6 }
+  ]
+};
+
+const config3 = {
+  fault: true,
+  phases: [
+    { color: "green", duration: 5 },
+    { color: "yellow", duration: 2 },
+    { color: "red", duration: 6 }
+  ]
+};
+
+const config4 = {
+  fault: false,
+  phases: []
+};
+
+function runSequence(config, cycles){
+  let result = [];
+  while(cycles > 0){
+    if(config.phases.length === 0) {
+      return `No phases found`;
+    } else if(config.fault) {
+      return `Faulted phase!`;
+    } else {
+      for(let phase of config.phases){
+        if(phase.duration <= 0) {
+          result.push(`Invalid phase detected`)
+        } else {
+          result.push(`Switching to ${phase.color} for ${phase.duration} s`)
+        }
+      }
+    }
+    cycles--;
+  }
+  return result.join("\n");
+}
+console.log(runSequence(config1, 1));
+console.log(runSequence(config1, 2));
+console.log(runSequence(config2, 1));
+console.log(runSequence(config3, 2));
+
+function generateTimeline(config, cycles) {
+  let resultArr=[];
+  while(cycles > 0){
+    for(let phase of config.phases) {
+      if(resultArr.length === 0) {
+        resultArr.push(phase.duration);
+      } else {
+      resultArr.push(phase.duration + resultArr[resultArr.length-1]);
+      }
+    }
+    cycles--;
+  }
+  return resultArr;
+}
+console.log(generateTimeline(config1, 1));
+console.log(generateTimeline(config1, 2));
+console.log(generateTimeline(config2, 2));
+console.log(generateTimeline(config3, 1));
+console.log(generateTimeline(config4, 1));
